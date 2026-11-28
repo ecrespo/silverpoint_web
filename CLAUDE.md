@@ -53,7 +53,7 @@ Documentation site of silverpoint (Reflex, frontend-only, deployed statically on
   per minor: a new minor on the pin needs one). `scripts/check_mcp_latest.py` (CI: `.github/workflows/drift.yml`,
   on push and daily) fails when `agent.CATALOG_VERSION` is not npm's `dist-tags.latest` of `@silverpoint/mcp`;
   a network failure only warns.
-- Tutorials: `/tutorials` (`pages/tutorials.py`) lists the series on seraph.to by level, linked and not copied; add
+- Tutorials: `/tutorials` (`pages/tutorials.py`) lists the series on seraph.to by level (01–29 in four levels, the hosts part from 30 on in a fifth, `hosts`, dated `HOSTS_DATE`), linked and not copied; add
   an article in `tutorials.py` (number, title, summary, frameworks, date). Its search box, framework filter and
   date order are `rx.client_state` only: every card is prerendered and hidden by a condition, and the two orders
   are the two branches of one `rx.cond`. Tests: `tests/test_tutorials.py`.

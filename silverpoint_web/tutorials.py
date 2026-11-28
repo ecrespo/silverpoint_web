@@ -1,8 +1,10 @@
 """The silverpoint tutorial series published on seraph.to, as the data of ``/tutorials``.
 
-The 29 articles live on the author's blog; this site keeps only their order, a summary written for
-this page and the link. They are grouped in four levels, read in order: each article builds on the
-ones before it, and from article 08 on the series builds one example, the operations panel.
+The articles live on the author's blog; this site keeps only their order, a summary written for
+this page and the link. The first part (01 to 29) is grouped in four levels, read in order: each
+article builds on the ones before it, and from article 08 on the series builds one example, the
+operations panel. The second part (30 on) takes silverpoint to the hosts outside the four adapters:
+@silverpoint/embed, then one article per host.
 """
 
 from dataclasses import dataclass
@@ -15,6 +17,9 @@ ALL = ("React", "Vue", "Angular", "Reflex")
 
 #: The day the series was published; an article added later carries its own date.
 SERIES_DATE = "2026-11-11"
+
+#: The day the second part, on the hosts, was published.
+HOSTS_DATE = "2026-11-28"
 
 
 MONTHS = (
@@ -41,6 +46,8 @@ class Tutorial:
     frameworks: tuple[str, ...] = ALL
     #: Publication date on the blog, ISO 8601.
     date: str = SERIES_DATE
+    #: The hosts outside the four frameworks the article is for, named as in the agent catalog.
+    hosts: tuple[str, ...] = ()
 
     @property
     def slug(self) -> str:
@@ -61,13 +68,13 @@ class Tutorial:
 
     @property
     def covers(self) -> tuple[str, ...]:
-        """The frameworks the article is for: all four when it is about the library itself."""
+        """The frameworks the article is for: all four when it is about the library itself or a host built on none."""
         return self.frameworks or ALL
 
     @property
     def search_text(self) -> str:
         """What the page's search box looks in: the number, the title and the summary."""
-        return f"{self.number:02d} {self.title} {self.summary}".lower()
+        return f"{self.number:02d} {self.title} {self.summary} {' '.join(self.hosts)}".lower()
 
     @property
     def anchor(self) -> str:
@@ -301,10 +308,107 @@ LEVELS: tuple[Level, ...] = (
             Tutorial(
                 29,
                 "How silverpoint was built",
-                "The series closes with the making of the library, told from its repository: the EARS "
+                "The first part of the series closes with the making of the library, told from its repository: the EARS "
                 "specification, changes as deltas, the architecture decisions, the CI gates, nine releases in "
                 "seven weeks, the part AI assistants played and what was hard.",
                 (),
+            ),
+        ),
+    ),
+    Level(
+        "hosts",
+        "Hosts",
+        "The second part of the series: silverpoint outside React, Vue, Angular and Reflex. Read 30 first, on "
+        "@silverpoint/embed and the twelve hosts, then the article for your host.",
+        (
+            Tutorial(
+                30,
+                "silverpoint embed, a chart in any page",
+                "@silverpoint/embed draws any of the 60 charts from one JSON spec with no framework: the "
+                "<silverpoint-chart> element, the mount API, renderToSVG and renderToHTML in Node, specFromTable, "
+                "and the table of the twelve host integrations.",
+                (),
+                HOSTS_DATE,
+            ),
+            Tutorial(
+                31,
+                "silverpoint in Python, Jupyter and Databricks",
+                "The silverpoint package on PyPI: charts built from pandas, polars, pyarrow or Spark DataFrames, "
+                "written as self-contained HTML, drawn as a Jupyter cell output and in Databricks, where Spark "
+                "input is capped at 10,000 rows.",
+                (),
+                HOSTS_DATE,
+                ("Python", "Jupyter", "Databricks notebooks"),
+            ),
+            Tutorial(
+                32,
+                "silverpoint in Flask and Django",
+                "The flask and django extras: the application serves the embed script and gains template "
+                "helpers, Jinja globals in Flask and template tags in Django, with examples that fit a strict "
+                "Content-Security-Policy, no inline script or style.",
+                (),
+                HOSTS_DATE,
+                ("Flask", "Django"),
+            ),
+            Tutorial(
+                33,
+                "silverpoint in KNIME",
+                "The silverpoint-knime extension: 56 view nodes for KNIME Analytics Platform 5.9 or later, "
+                "grouped by family, each with an accessible HTML view and, with Node.js 20 or later, an SVG "
+                "written to an image port.",
+                (),
+                HOSTS_DATE,
+                ("KNIME",),
+            ),
+            Tutorial(
+                34,
+                "silverpoint in n8n",
+                "The n8n-nodes-silverpoint community node turns workflow items into an SVG or HTML chart with "
+                "no credentials, and also works as a tool for an AI agent; a captioned video builds the workflow "
+                "from an empty canvas.",
+                (),
+                HOSTS_DATE,
+                ("n8n",),
+            ),
+            Tutorial(
+                35,
+                "silverpoint in Apache Superset",
+                "The superset-plugin-chart-silverpoint package adds 56 chart types to Superset: Superset runs the "
+                "query and silverpoint draws the result through the React adapter, with the build and the "
+                "registration in a Superset preset.",
+                ("React",),
+                HOSTS_DATE,
+                ("Apache Superset",),
+            ),
+            Tutorial(
+                36,
+                "silverpoint in Plone, with Volto and with Classic UI",
+                "Two Plone add-ons: volto-silverpoint, a Volto block that draws a chart from a table, rendered on "
+                "the server and hydrated, and collective.silverpoint, a Chart content type with a Classic UI view "
+                "built on the Python package.",
+                ("React",),
+                HOSTS_DATE,
+                ("Plone Volto", "Plone Classic UI"),
+            ),
+            Tutorial(
+                37,
+                "silverpoint in Power BI",
+                "The silverpoint-powerbi custom visual, imported from a .pbiviz file: any of 56 charts from the "
+                "Categories and Values wells, up to 10,000 rows, with no network requests and no privileges "
+                "asked.",
+                (),
+                HOSTS_DATE,
+                ("Power BI",),
+            ),
+            Tutorial(
+                38,
+                "silverpoint in Tableau",
+                "The silverpoint-tableau viz extensions, 55 of them for Tableau 2024.2 or later, served from "
+                "GitHub Pages: the .trex manifest, the page it points to, and why the candlestick chart, with "
+                "five roles, is left out.",
+                (),
+                HOSTS_DATE,
+                ("Tableau",),
             ),
         ),
     ),
@@ -314,5 +418,5 @@ TUTORIALS: tuple[Tutorial, ...] = tuple(t for level in LEVELS for t in level.tut
 
 
 def by_date(tutorials: tuple[Tutorial, ...], newest_first: bool = False) -> list[Tutorial]:
-    """Tutorials by publication date, the series number breaking a tie (the series came out in one day)."""
+    """Tutorials by publication date, the series number breaking a tie (each part came out in one day)."""
     return sorted(tutorials, key=lambda t: (t.date, t.number), reverse=newest_first)

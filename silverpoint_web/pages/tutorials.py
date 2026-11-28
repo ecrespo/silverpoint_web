@@ -1,4 +1,4 @@
-"""Tutorials: the series published on seraph.to, from beginner to expert, each with a summary and its link.
+"""Tutorials: the series published on seraph.to, from beginner to expert, then by host, each with a summary and its link.
 
 The articles stay on the blog (one canonical copy); the data of this page is ``tutorials.py``.
 
@@ -53,6 +53,7 @@ def card(tutorial: tt.Tutorial) -> rx.Component:
             rx.el.p(tutorial.summary),
             rx.el.p(
                 *[pill(framework) for framework in tutorial.frameworks],
+                *[pill(host, "spw-pill-host") for host in tutorial.hosts],
                 rx.el.time(tutorial.date_label, date_time=tutorial.date, class_name="spw-tutorial-date"),
                 ext_link("Read the tutorial ↗", tutorial.url, class_name="spw-tutorial-read"),
                 ext_link("En español ↗", tutorial.url_es, class_name="spw-tutorial-es", lang="es"),
@@ -133,9 +134,10 @@ def tutorials() -> rx.Component:
         "Tutorials",
         rx.fragment(
             f"A series of {len(tt.TUTORIALS)} step-by-step articles, from a first chart to a complete application "
-            "in React, Vue, Angular and Reflex. They are published on the author's blog, ",
+            "in React, Vue, Angular and Reflex, and then in the hosts beyond them: Python, notebooks, web frameworks, "
+            "workflow tools, BI tools and CMSs. They are published on the author's blog, ",
             ext_link("seraph.to", tt.BLOG),
-            "; this page orders them from beginner to expert and says what each one covers.",
+            "; this page orders them from beginner to expert, then by host, and says what each one covers.",
         ),
         controls(),
         nothing(),
@@ -151,5 +153,5 @@ def register(app: rx.App) -> None:
         route=ROUTE,
         title="Tutorials · silverpoint",
         description=f"{len(tt.TUTORIALS)} silverpoint tutorials, from beginner to expert, in React, Vue, Angular "
-        "and Reflex.",
+        "and Reflex, and in the hosts beyond them.",
     )

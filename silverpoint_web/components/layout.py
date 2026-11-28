@@ -231,7 +231,9 @@ def footer() -> rx.Component:
             "This site is built with Reflex and ",
             ext_link("reflex-silverpoint-react", sd.REFLEX_REPO),
             f" {sd.REFLEX_LATEST.version}: every chart and every control on it is live silverpoint, drawn by "
-            f"@silverpoint/react {sd.REFLEX_LATEST.wraps}.",
+            f"@silverpoint/react {sd.REFLEX_LATEST.wraps}. Site version ",
+            ext_link(sd.SITE_VERSION, sd.SITE_VERSION_URL, id="site-version"),
+            ".",
             class_name="spw-footer-note",
         ),
         class_name="spw-footer",

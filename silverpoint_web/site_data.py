@@ -26,6 +26,9 @@ REFLEX_PYPI = "https://pypi.org/project/reflex-silverpoint-react/"
 
 SITE_REPO = "https://github.com/ecrespo/silverpoint_web"
 SITE_ISSUES = f"{SITE_REPO}/issues"
+#: The version of this site (not of the library), tagged ``v<SITE_VERSION>`` in its repository.
+SITE_VERSION = "1.0"
+SITE_VERSION_URL = f"{SITE_REPO}/releases/tag/v{SITE_VERSION}"
 
 NPM_SEARCH = "https://www.npmjs.com/search?q=silverpoint"
 NPM_ORG = "https://www.npmjs.com/org/silverpoint"

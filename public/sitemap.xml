@@ -376,6 +376,24 @@
     <loc>https://silverpointweb.vercel.app/docs/embed</loc>
   </url>
   <url>
+    <loc>https://silverpointweb.vercel.app/docs/hosts/knime</loc>
+  </url>
+  <url>
+    <loc>https://silverpointweb.vercel.app/docs/hosts/n8n</loc>
+  </url>
+  <url>
+    <loc>https://silverpointweb.vercel.app/docs/hosts/superset</loc>
+  </url>
+  <url>
+    <loc>https://silverpointweb.vercel.app/docs/hosts/plone</loc>
+  </url>
+  <url>
+    <loc>https://silverpointweb.vercel.app/docs/hosts/power-bi</loc>
+  </url>
+  <url>
+    <loc>https://silverpointweb.vercel.app/docs/hosts/tableau</loc>
+  </url>
+  <url>
     <loc>https://silverpointweb.vercel.app/docs/python</loc>
   </url>
   <url>

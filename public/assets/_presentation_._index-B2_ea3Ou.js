@@ -32,12 +32,11 @@ Charts drawn like a Renaissance silverpoint
 ## What silverpoint is
 
 * A charting library whose visual language is historical drawing technique
-* A prepared middle-tone paper, a fine silver line, tone built from hatching
-* White heightening reserved for the live value
+* A middle-tone paper, a fine silver line, tone built from hatching, white for the live value
 * Exact data, drawn ornament: the hand lives only in strokes that carry no data
 
 \`\`\`silverpoint
-{"chart": "line-chart", "props": {"title": "Hits per hour"}, "height": 260}
+{"chart": "line-chart", "props": {"title": "Hits per hour"}, "height": 220}
 \`\`\`
 
 <!-- Every encoded vertex is exact. Only frames, hatching and rules are inked by hand. -->
@@ -80,19 +79,31 @@ A contact print: a white, exact line on Prussian blue.
 
 ---
 
-## The packages
+## The packages: engine and adapters
 
 | Package | Role |
 |---|---|
-| \`@silverpoint/core\` | The engine: geometry, scales, interaction; no DOM, no framework |
+| \`@silverpoint/core\` | The engine: geometry, scales, interaction; no DOM |
 | \`@silverpoint/grounds\` | The grounds, their inkers and the stylesheets |
-| \`@silverpoint/react\` · \`vue\` · \`angular\` | The adapters: one subpath per chart |
+| \`@silverpoint/react\` | React 18.2+ and 19 |
+| \`@silverpoint/vue\` | Vue 3.5 |
+| \`@silverpoint/angular\` | Angular 21 and 22 |
+
+<!-- Ten npm packages share one version. The adapters only translate the core's geometry, so the three render the same SVG, compared as trees in CI. -->
+
+---
+
+## The packages: optional
+
+| Package | Role |
+|---|---|
 | \`@silverpoint/marp\` | Slide decks |
 | \`@silverpoint/embed\` | Any chart, in any page or host |
 | \`@silverpoint/mcp\` | The MCP server for agents |
-| \`@silverpoint/fonts\` · \`tailwind\` | EB Garamond, a Tailwind preset |
+| \`@silverpoint/fonts\` | EB Garamond, self-hosted |
+| \`@silverpoint/tailwind\` | A Tailwind preset |
 
-<!-- Ten npm packages share one version. The adapters only translate the core's geometry, so the three render the same SVG, compared as trees in CI. -->
+<!-- Install only what a page uses: one subpath per chart, tree-shakeable. -->
 
 ---
 
@@ -170,9 +181,20 @@ pip install reflex-silverpoint-react
 
 \`\`\`python
 import reflex as rx
-from reflex_silverpoint_react import donut_chart, line_chart, sp_button
+from reflex_silverpoint_react import donut_chart, line_chart
 
+def index() -> rx.Component:
+    return rx.hstack(
+        line_chart(data=HITS, x_key="hour", value_key="hits", title="Hits"),
+        donut_chart(data=BUDGET, name_key="name", value_key="value", title="Budget"),
+    )
+\`\`\`
 
+---
+
+## Reflex: state and events
+
+\`\`\`python
 class Sales(rx.State):
     ground: str = "silverpoint"
 
@@ -180,13 +202,8 @@ class Sales(rx.State):
     def toggle(self):
         self.ground = "cyanotype" if self.ground == "silverpoint" else "silverpoint"
 
-
-def index() -> rx.Component:
-    return rx.vstack(
-        line_chart(data=HITS, x_key="hour", value_key="hits", ground=Sales.ground),
-        donut_chart(data=BUDGET, name_key="name", value_key="value", title="Budget"),
-        sp_button("Switch ground", on_click=Sales.toggle, variant="primary"),
-    )
+line_chart(data=HITS, x_key="hour", value_key="hits", ground=Sales.ground)
+sp_button("Switch ground", on_click=Sales.toggle, variant="primary")
 \`\`\`
 
 ---
@@ -196,25 +213,36 @@ def index() -> rx.Component:
 | Family | Charts |
 |---|---|
 | Lines | line, step, sparkline rows, KPI card |
-| Bars | bar, stacked, composed, waterfall, funnel, bullet, pyramid, candlestick |
+| Bars | bar, stacked, composed, waterfall, funnel, bullet… |
 | Areas | area, range band, stream |
 | Points & grids | scatter, bubble, heatmap, treemap, activity grid |
 | Flows | sankey, chord ring |
-| Radial | donut, radar, gauge, meter, coxcomb, wind rose, volvelle, orbit… |
-| Distributions & comparisons | histogram, ECDF, box plot, violin, ridgeline, beeswarm, slope, bump… |
-| Hierarchies & dimensions | waffle, marimekko, squarified treemap, sunburst, tree, parallel coordinates… |
-| Fields & networks | density bins, contour, Delaunay, vector field, network |
 
 ---
+
+## 60 charts in 9 families: the rest
+
+| Family | Charts |
+|---|---|
+| Radial | donut, radar, gauge, meter, coxcomb, wind rose… |
+| Distributions | histogram, ECDF, box plot, violin, ridgeline… |
+| Hierarchies | waffle, marimekko, treemap, sunburst, tree… |
+| Fields & networks | density bins, contour, Delaunay, network… |
+
+---
+
+<style scoped>
+figure.sp-deck-chart { display: inline-block; vertical-align: top; margin: 0 16px 0 0; }
+</style>
 
 ## The first catalog
 
 \`\`\`silverpoint
-{"chart": "stacked-bar-chart", "props": {"title": "Visits by channel"}, "width": 560, "height": 320}
+{"chart": "stacked-bar-chart", "props": {"title": "Visits by channel"}, "width": 600, "height": 420}
 \`\`\`
 
 \`\`\`silverpoint
-{"chart": "donut-chart", "props": {"title": "Budget"}, "width": 400, "height": 320}
+{"chart": "donut-chart", "props": {"title": "Budget"}, "width": 480, "height": 420}
 \`\`\`
 
 <!-- Bars, lines, areas, radial charts: the catalog of silverpoint 0.1 to 0.5. -->
@@ -223,28 +251,36 @@ def index() -> rx.Component:
 
 <!-- _substrate: green -->
 
+<style scoped>
+figure.sp-deck-chart { display: inline-block; vertical-align: top; margin: 0 16px 0 0; }
+</style>
+
 ## Distributions, whose statistics the core derives
 
 \`\`\`silverpoint
-{"chart": "box-plot-chart", "props": {"title": "Response times"}, "width": 520, "height": 340}
+{"chart": "box-plot-chart", "props": {"title": "Response times"}, "width": 540, "height": 420}
 \`\`\`
 
 \`\`\`silverpoint
-{"chart": "ridgeline-chart", "props": {"title": "By weekday"}, "width": 440, "height": 340}
+{"chart": "ridgeline-chart", "props": {"title": "By weekday"}, "width": 540, "height": 420}
 \`\`\`
 
 <!-- The second catalog, silverpoint 0.6: histograms, box plots, violins, ridgelines and beeswarms. -->
 
 ---
 
+<style scoped>
+figure.sp-deck-chart { display: inline-block; vertical-align: top; margin: 0 16px 0 0; }
+</style>
+
 ## Hierarchies and networks
 
 \`\`\`silverpoint
-{"chart": "sunburst-chart", "props": {"title": "Budget, drilled down"}, "width": 460, "height": 360}
+{"chart": "sunburst-chart", "props": {"title": "Budget, drilled down"}, "width": 500, "height": 420}
 \`\`\`
 
 \`\`\`silverpoint
-{"chart": "network-chart", "props": {"title": "A seeded force layout"}, "width": 500, "height": 360}
+{"chart": "network-chart", "props": {"title": "A seeded force layout"}, "width": 580, "height": 420}
 \`\`\`
 
 <!-- Sunbursts and treemaps drill down under your control; the network is force-laid from a seed, so it is the same on server and client. -->
@@ -253,14 +289,18 @@ def index() -> rx.Component:
 
 <!-- _ground: cyanotype -->
 
+<style scoped>
+figure.sp-deck-chart { display: inline-block; vertical-align: top; margin: 0 16px 0 0; }
+</style>
+
 ## Fields and the radial family
 
 \`\`\`silverpoint
-{"chart": "contour-chart", "props": {"title": "Contours"}, "width": 480, "height": 340}
+{"chart": "contour-chart", "props": {"title": "Contours"}, "width": 560, "height": 420}
 \`\`\`
 
 \`\`\`silverpoint
-{"chart": "wind-rose", "props": {"title": "Wind"}, "width": 460, "height": 340}
+{"chart": "wind-rose", "props": {"title": "Wind"}, "width": 520, "height": 420}
 \`\`\`
 
 ---
@@ -297,7 +337,6 @@ def index() -> rx.Component:
 \`\`\`\`markdown
 ---
 paginate: true
-ground: silverpoint
 ---
 
 <!-- _ground: cyanotype -->
@@ -334,19 +373,25 @@ Vue: \`<SpDeck :markdown="markdown" v-model:page="page" />\` · Angular: \`<sp-d
 
 ## The MCP server
 
-A Model Context Protocol server that answers from the agent catalog: hosted at \`silverpointweb.vercel.app/mcp\`, or local with \`npx @silverpoint/mcp\`.
+* A Model Context Protocol server that answers from the agent catalog
+* Hosted at \`silverpointweb.vercel.app/mcp\`, or local with \`npx @silverpoint/mcp\`
+* Read-only, no account: Claude, Claude Code, Cursor, VS Code
+
+\`\`\`bash
+claude mcp add --transport http silverpoint https://silverpointweb.vercel.app/mcp
+\`\`\`
+
+---
+
+## The MCP server's 13 tools
 
 | Tools | |
 |---|---|
 | \`get_version\` · \`search_catalog\` | The release and a search over everything |
 | \`list_charts\` · \`get_chart\` · \`recommend_chart\` | Choosing a chart |
 | \`list_components\` · \`get_component\` | The UI components |
-| \`generate_code\` · \`validate_props\` · \`check_palette\` | Code for React, Vue, Angular and Reflex, and its checks |
+| \`generate_code\` · \`validate_props\` · \`check_palette\` | Code for the four frameworks, checked |
 | \`render_chart\` · \`validate_deck\` · \`render_deck\` | Canonical SVG renders and decks |
-
-\`\`\`bash
-claude mcp add --transport http silverpoint https://silverpointweb.vercel.app/mcp
-\`\`\`
 
 ---
 
@@ -418,10 +463,8 @@ const page = renderToHTML({ chart: 'line-chart' }, { as: 'document' });
 ## From Python, without a framework
 
 \`\`\`python
-import pandas as pd
-import silverpoint
+import silverpoint  # df: a pandas DataFrame with team and wins
 
-df = pd.DataFrame({"team": ["A", "B", "C"], "wins": [12, 9, 15]})
 chart = silverpoint.bar_chart(df, x="team", value="wins", orientation="rows", title="Wins")
 
 chart.to_html()   # a complete, self-contained page
@@ -429,7 +472,7 @@ chart.to_svg()    # the library's renderToSVG bytes
 \`\`\`
 
 \`\`\`silverpoint
-{"chart": "bar-chart", "props": {"title": "Wins", "orientation": "rows"}, "height": 220}
+{"chart": "bar-chart", "props": {"title": "Wins", "orientation": "rows"}, "height": 150}
 \`\`\`
 
 ---

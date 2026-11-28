@@ -89,3 +89,12 @@ def test_video_player_is_client_only_so_it_cannot_break_hydration():
     from reflex_react_player.react_player import ReactPlayer
 
     assert issubclass(ReactPlayer, NoSSRComponent)
+
+
+def test_home_lists_every_catalog_host_with_its_guide():
+    from silverpoint_web import host_examples as hx
+    from silverpoint_web.pages import home
+
+    assert [h["id"] for h in home.HOSTS] == [h["id"] for h in agent.load_catalog()["hosts"]]
+    assert {h["kind"] for h in home.HOSTS} <= set(home.HOST_KINDS)
+    assert all(hx.page_for(h["id"]) for h in home.HOSTS)

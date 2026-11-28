@@ -713,3 +713,9 @@ td > .spw-pill { margin-left: 0; }
 .spw-tour-deck { max-width: 1100px; margin-inline: auto; }
 .spw-tour-chapters { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 2em; line-height: 1.9; }
 @media (max-width: 700px) { .spw-tour-chapters { columns: 1; } }
+/* Home: the host integrations, one card each. */
+.spw-host-card { display: flex; flex-direction: column; gap: 4px; }
+.spw-host-card h3 { margin: 0; }
+.spw-host-card .spw-eyebrow { margin: 0; }
+.spw-host-card > a, .spw-host-card > :last-child { margin-top: auto; }
+.spw-stats-home { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }

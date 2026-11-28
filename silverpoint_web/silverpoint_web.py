@@ -19,6 +19,7 @@ from .pages import (
     gallery,
     home,
     host_docs,
+    presentation,
     project,
     python_docs,
     reflex_docs,
@@ -58,4 +59,5 @@ embed_docs.register(app)
 host_docs.register(app)
 python_docs.register(app)
 tutorials.register(app)
+presentation.register(app)
 project.register(app)

@@ -176,6 +176,7 @@ PILL_TONES: dict[str, Literal[1, 2, 3, 4]] = {
     "spw-pill-adapter": 3,
     "spw-pill-required": 2,
     "spw-pill-optional": 1,
+    "spw-pill-host": 2,
 }
 
 

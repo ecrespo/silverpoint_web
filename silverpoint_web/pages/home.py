@@ -39,6 +39,7 @@ from .. import ui_examples as ux
 from ..components.layout import shell_page
 from ..components.ui import code_block, ext_link, framework_tabs, github_icon, shell
 from ..examples import live_props
+from . import presentation as pr
 
 QUICK = {
     "react": """import '@silverpoint/fonts/fonts.css';
@@ -235,6 +236,27 @@ def index() -> rx.Component:
             stat(str(len(sd.PACKAGES)), "npm packages", "/packages"),
             stat(f"v{sd.LATEST.version}", sd.LATEST.date, "/versions"),
             class_name="spw-stats spw-stats-home",
+        ),
+        rx.el.section(
+            rx.el.div(
+                rx.el.div(
+                    sp_tag("presentation", tone=4, id="home-tour-new"),
+                    rx.el.h2("A tour of silverpoint, as a Marp deck"),
+                    rx.el.p(
+                        f"{len(pr.CHAPTERS)} chapters in one presentation written in Marp Markdown and drawn by the "
+                        "library's own deck component, with live charts in its slides. Present it, or download the "
+                        "Markdown and make it yours.",
+                    ),
+                    rx.el.div(
+                        sp_button("Open the presentation", href=pr.ROUTE, variant="primary", id="home-tour"),
+                        sp_button("Download the Markdown", href=pr.TOUR_URL, id="home-tour-md"),
+                        class_name="spw-row",
+                    ),
+                ),
+                rx.el.ol(*[rx.el.li(chapter) for chapter in pr.CHAPTERS], class_name="spw-tour-chapters"),
+                class_name="spw-split",
+            ),
+            class_name="spw-home-section",
         ),
         rx.el.section(
             rx.el.h2("One chart, four frameworks"),

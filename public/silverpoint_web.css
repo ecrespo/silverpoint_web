@@ -708,3 +708,7 @@ td > .spw-pill { margin-left: 0; }
 .spw-video-transcript summary { cursor: pointer; }
 .spw-video-transcript p { margin: 4px 0; }
 .spw-video-at { display: inline-block; min-width: 3.2em; font-family: "JetBrains Mono", monospace; font-size: 0.85em; color: var(--spw-sepia, #7a5c3a); }
+/* /presentation: the tour deck, and its chapters on the home page. */
+.spw-tour-deck { max-width: 1100px; margin-inline: auto; }
+.spw-tour-chapters { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 2em; line-height: 1.9; }
+@media (max-width: 700px) { .spw-tour-chapters { columns: 1; } }

@@ -1,5 +1,6 @@
 """The landing page."""
 
+import re
 from typing import Any
 
 import reflex as rx
@@ -29,10 +30,12 @@ from reflex_silverpoint_react import (
     wind_rose,
 )
 
+from .. import agent
 from .. import composed_code as cc
 from .. import datasets as ds
 from .. import deck_examples as dx
 from .. import embed_examples as ex
+from .. import host_examples as hx
 from .. import reflex_only as ro
 from .. import site_data as sd
 from .. import ui_examples as ux
@@ -104,6 +107,20 @@ NEW_FAMILIES = ("Distributions & comparisons", "Hierarchies & dimensions", "Fiel
 NEW_IN_0_6 = [c for c in CHARTS if c.family in NEW_FAMILIES]
 
 
+#: The host integrations of the agent catalog, and how the home page names their kinds.
+HOSTS: list[dict[str, str]] = agent.load_catalog()["hosts"]
+HOST_KINDS: dict[str, str] = {
+    "bi": "BI",
+    "workflow": "Workflows",
+    "cms": "CMS",
+    "language": "Python",
+    "web": "Web frameworks",
+    "notebook": "Notebooks",
+}
+#: Every UI component: the form and display ones, and the composed components and overlays of 0.7.
+ALL_UI = len(UI_COMPONENTS) + len(cc.REFERENCE)
+
+
 def chart(slug: str) -> ChartInfo:
     """The catalog's chart with that slug; the home page only names charts that exist."""
     info = chart_by_slug(slug)
@@ -170,6 +187,18 @@ def ui_showcase(ground: str, substrate: str) -> rx.Component:
     )
 
 
+def host_card(host: dict[str, str]) -> rx.Component:
+    guide = hx.page_for(host["id"])
+    return rx.el.div(
+        rx.el.p(HOST_KINDS.get(host["kind"], host["kind"]), class_name="spw-eyebrow"),
+        rx.el.h3(host["name"]),
+        rx.el.p(rx.el.code(host["package"]), class_name="spw-small"),
+        rx.el.p(re.sub(r"\s*\((?:DD|REQ)-\d+\)", "", host["summary"]), class_name="spw-small"),
+        rx.el.a("Guide →", href=guide) if guide else ext_link("Repository →", host["repository"]),
+        class_name="spw-card spw-host-card",
+    )
+
+
 def stat(value: str, label: str, href: str) -> rx.Component:
     return rx.el.a(rx.el.strong(value), rx.el.span(label), href=href, class_name="spw-stat")
 
@@ -230,8 +259,9 @@ def index() -> rx.Component:
         rx.el.div(
             stat(str(len(CHARTS)), "charts enabled", "/charts"),
             stat(str(len(FAMILIES)), "families", "/gallery"),
-            stat(str(len(UI_COMPONENTS)), "UI components", "/components"),
+            stat(str(ALL_UI), "UI components", "/components"),
             stat("3 + 1", "frameworks + Reflex", "/docs/installation"),
+            stat(str(len(HOSTS)), "host integrations", "#hosts"),
             stat("2", "grounds · 4 substrates", "/docs/grounds"),
             stat(str(len(sd.PACKAGES)), "npm packages", "/packages"),
             stat(f"v{sd.LATEST.version}", sd.LATEST.date, "/versions"),
@@ -309,6 +339,19 @@ def index() -> rx.Component:
                 sp_button("From Python", href="/docs/python", size="sm", id="home-python"),
                 class_name="spw-row",
             ),
+            class_name="spw-home-section",
+        ),
+        rx.el.section(
+            sp_tag("new in 0.11.2", tone=4, id="home-hosts-new"),
+            rx.el.h2(f"Where silverpoint draws: {len(HOSTS)} hosts"),
+            rx.el.p(
+                "Beyond React, Vue, Angular and Reflex, the same charts draw inside the tools where data already "
+                f"lives: {len({h['kind'] for h in HOSTS})} kinds of host, every integration released, each built on "
+                "@silverpoint/embed, the React adapter or the Python package, with a guide for each.",
+                class_name="spw-lede",
+            ),
+            rx.el.div(*[host_card(host) for host in HOSTS], class_name="spw-grid spw-grid-4"),
+            id="hosts",
             class_name="spw-home-section",
         ),
         rx.el.section(
